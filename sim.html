@@ -48,6 +48,42 @@
            border: 1px solid var(--line); }
   #codeTag { position: absolute; left: 10px; top: 10px; z-index: 30; background: rgba(255, 214, 0, .92); color: #111; font: 700 14px/1.35 system-ui, sans-serif; padding: 5px 9px; border-radius: 6px; pointer-events: none; white-space: pre; }
   .stage video { width: 100%; height: 100%; object-fit: contain; background: #000; display: block; }
+  /* 영상이 바뀌는 순간 브라우저가 띄우는 큰 재생(▶) 아이콘 숨기기 + 직전 장면을 멈춘 화면으로 덮어 자연스럽게 이어 붙임 */
+  .stage video::-webkit-media-controls, .stage video::-webkit-media-controls-start-playback-button,
+  .stage video::-webkit-media-controls-overlay-play-button, .stage video::-webkit-media-controls-panel { display: none !important; -webkit-appearance: none; opacity: 0; }
+  #freeze { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; pointer-events: none; }
+  .rotHint { display: none; }
+  /* 전체 화면 버튼 (오른쪽 위 — 오른쪽 아래 AI 표시는 가리지 않음) */
+  .fsBtn { position: absolute; right: 12px; top: 10px; z-index: 25; width: 36px; height: 32px; padding: 0; background: rgba(0,0,0,.55);
+           border: 1px solid rgba(255,255,255,.3); color: #fff; border-radius: 8px; font-size: 18px; line-height: 30px; }
+  /* 몰입 모드: 휴대폰 가로 화면 · 전체 화면 · 강제 가로 보기 → 영상이 화면을 꽉 채우고, 질문은 영상 위에 겹쳐 나옴 */
+  #scrPlay.immersive { position: fixed; inset: 0; z-index: 1000; background: #000; margin: 0; padding: 0; overflow: hidden; }
+  #scrPlay.immersive .topbar, #scrPlay.immersive .rotHint { display: none !important; }
+  #scrPlay.immersive .stage, #scrPlay.immersive .stage.dim { width: 100%; height: 100%; aspect-ratio: auto; margin: 0; border: 0; border-radius: 0; overflow: hidden; }
+  #scrPlay.immersive .stage .subs { top: auto; bottom: 6%; width: min(92%, 900px); }
+  #scrPlay.immersive .stage.dim .subs { display: none; }
+  #scrPlay.immersive .decision { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(94%, 920px); max-height: 92%;
+    overflow-y: auto; margin: 0; z-index: 40; padding: 14px 16px; background: rgba(12, 15, 20, .86); border: 1px solid rgba(255,255,255,.18); border-radius: 14px; }
+  #scrPlay.immersive .decision .q { font-size: clamp(15px, 2.4vw, 20px); margin-bottom: 8px; }
+  /* 강제 가로 보기 (아이폰처럼 화면 방향을 바꿀 수 없을 때): 화면을 90° 돌려서 보여 줌 */
+  #scrPlay.immersive.forceLand { inset: auto; top: 0; left: 0; width: 100vh; height: 100vw; width: 100dvh; height: 100dvw;
+    transform-origin: top left; transform: rotate(90deg) translateY(-100%); }
+  .landBtn { display: block; margin: 8px auto 0; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--accent); background: transparent;
+             color: var(--ink); font-size: 14px; font-weight: 600; }
+  /* 휴대폰 세로: 여백 없이 화면 폭 전체 사용, 자막은 영상 아래로 (영상을 가리지 않게) */
+  @media (orientation: portrait) and (max-width: 700px) {
+    #scrPlay { margin: -20px -16px 0; }
+    #scrPlay .topbar { padding: 8px 12px 0; }
+    .stage { border-radius: 0; border-left: 0; border-right: 0; overflow: visible; margin-bottom: 96px; }
+    .stage video, #freeze { border-radius: 0; }
+    .stage .subs { top: calc(100% + 10px); bottom: auto; width: 96%; }
+    .stage .subs span { font-size: 15px; }
+    .stage.dim { margin-bottom: 10px; overflow: hidden; }
+    .stage.dim .subs { display: none; }
+    #scrPlay .rotHint { display: block; text-align: center; font-size: 13px; color: var(--ink-2); margin: 6px 0 0; }
+    #scrPlay .decision { padding-left: 12px; padding-right: 12px; }
+  }
+  /* 휴대폰 가로: 화면 높이에 맞춰 영상 크기를 줄여 넘치지 않게 */
   .stage.dim video, .stage.dim .ph { filter: brightness(.35) blur(1px); transition: filter .4s; }
   /* 결정 순간에는 영상 영역을 줄여 질문이 한 화면에 보이게 */
   .stage.dim { aspect-ratio: auto; height: min(30vh, 56.25vw); }
@@ -73,7 +109,7 @@
                font-size: clamp(14px, 2vw, 21px); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
   .subs em { font-style: normal; color: #9fd0ff; margin-right: 6px; }
   /* 건너뛰기는 오른쪽 위: 오른쪽 아래는 영상의 "AI" 생성 표시 자리라 가리지 않음 */
-  .skip { position: absolute; right: 12px; top: 10px; background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.3);
+  .skip { position: absolute; right: 56px; top: 10px; background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.3);
           color: #fff; border-radius: 8px; padding: 4px 10px; font-size: 13px; }
   .metro { position: absolute; left: 14px; bottom: 14px; display: flex; align-items: center; gap: 8px; color: #fff; font-size: 13px;
            background: rgba(0,0,0,.5); padding: 4px 10px; border-radius: 999px; }
@@ -228,7 +264,8 @@
   <section id="scrPlay" class="hidden">
     <div class="topbar"><strong id="playTitle">재난·응급 시뮬레이션</strong><span class="who" id="who2"></span></div>
     <div class="stage" id="stage">
-      <video id="vid" playsinline preload="auto"></video>
+      <video id="vid" playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></video>
+      <canvas id="freeze" class="hidden"></canvas>
       <div id="codeTag" class="hidden"></div>
       <div class="ph hidden" id="ph"><span class="tag">임시 컷 · 영상 제작 예정</span><div class="t" id="phT"></div><div class="d" id="phD"></div></div>
       <div class="hud" id="hud"></div>
@@ -247,7 +284,9 @@
       <div class="metro hidden" id="metro"><i id="metroDot"></i>110회/분</div>
       <div class="subs" id="subs"></div>
       <button class="skip hidden" id="btnSkip">건너뛰기 ▶▶</button>
+      <button class="fsBtn" id="btnFs" title="전체 화면" aria-label="전체 화면">⛶</button>
     </div>
+    <div class="rotHint"><button class="landBtn" id="btnLand">↻ 가로 화면으로 크게 보기</button>휴대폰을 직접 가로로 돌려도 됩니다</div>
     <div class="decision hidden" id="decision"></div>
   </section>
 
@@ -399,7 +438,7 @@ vid.addEventListener('timeupdate', showCode);
 
 async function playNode(id, n) {
   skipFlag = false;
-  $('stage').classList.remove('dim');
+  animStage(() => $('stage').classList.remove('dim'));
   $('decision').classList.add('hidden');
   $('hud').textContent = n.title + (n.wrong ? '' : '');
   setOverlays(n);
@@ -413,6 +452,7 @@ async function playNode(id, n) {
     // A|B: A를 재생해 보고 파일이 없으면 B (게시본은 publish.js가 미리 하나로 정해 둠)
     for (const src of alt.split('|').filter(Boolean)) {
       codeInfo.file = ((window.CLIP_NAMES || {})[src] || decodeURI(src).split('/').pop()).replace(/^Seedance 2_5 -\s*/, ''); showCode();
+      preload(clips[codeInfo.i]);
       const ok = await playClip(src, n.lines);
       if (ok) { played = true; break; }
     }
@@ -423,12 +463,93 @@ async function playNode(id, n) {
   $('subs').innerHTML = '';
 }
 
+// 직전 영상의 마지막 화면을 캔버스에 멈춰 두었다가, 다음 영상이 실제로 재생되기 시작하면 걷어 냄
+function freezeFrame() {
+  const c = $('freeze'), x = c.getContext('2d');
+  if (vid.videoWidth && !vid.classList.contains('hidden')) {
+    c.width = vid.videoWidth; c.height = vid.videoHeight;
+    try { x.drawImage(vid, 0, 0, c.width, c.height); } catch (e) { x.fillStyle = '#000'; x.fillRect(0, 0, c.width, c.height); }
+  } else { c.width = 16; c.height = 9; x.fillStyle = '#000'; x.fillRect(0, 0, 16, 9); }
+  c.classList.remove('hidden');
+}
+const unfreeze = () => $('freeze').classList.add('hidden');
+vid.addEventListener('playing', unfreeze);
+// 전체 화면·가로 보기: 영상+질문 영역(#scrPlay)을 통째로 키움
+//  - 휴대폰을 가로로 돌리면 자동으로 몰입 모드(영상 꽉 차게, 질문은 영상 위)
+//  - ⛶: 전체 화면(지원 안 하면 화면 채우기) / ↻ 가로 보기: 전체 화면 + 가로 고정, 아이폰처럼 고정이 안 되면 화면을 90° 돌림
+const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+const landPhone = matchMedia('(orientation: landscape) and (max-height: 520px)');
+const isFs = () => !!fsEl() || ['pseudoFs', 'forceLand'].some((c) => $('scrPlay').classList.contains(c));
+function updateMode() {
+  const el = $('scrPlay');
+  if (el.classList.contains('forceLand') && matchMedia('(orientation: landscape)').matches) el.classList.remove('forceLand'); // 직접 돌렸으면 회전 해제
+  el.classList.toggle('immersive', isFs() || landPhone.matches);
+  $('btnFs').textContent = isFs() ? '✕' : '⛶';
+  $('btnFs').title = isFs() ? '전체 화면 끝내기' : '전체 화면';
+}
+async function exitFs() {
+  const el = $('scrPlay');
+  if (fsEl()) { try { await (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) {} }
+  el.classList.remove('pseudoFs', 'forceLand');
+  try { screen.orientation.unlock(); } catch (e) {}
+  updateMode();
+}
+async function enterFs(landscape) {
+  const el = $('scrPlay'), req = el.requestFullscreen || el.webkitRequestFullscreen;
+  let ok = false, locked = false;
+  if (req) { try { await req.call(el); ok = true; } catch (e) {} }
+  try { await screen.orientation.lock('landscape'); locked = true; } catch (e) {}
+  if (landscape && !locked && matchMedia('(orientation: portrait)').matches) el.classList.add('forceLand');
+  else if (!ok) el.classList.add('pseudoFs');
+  updateMode();
+}
+const toggleFs = () => (isFs() ? exitFs() : enterFs(false));
+$('btnFs').onclick = toggleFs;
+$('btnLand').onclick = () => enterFs(true);
+['fullscreenchange', 'webkitfullscreenchange'].forEach((e) => document.addEventListener(e, updateMode));
+window.addEventListener('resize', updateMode);
+window.addEventListener('orientationchange', () => setTimeout(updateMode, 200));
+updateMode();
+// 결정 순간 영상 영역이 줄고 늘 때 부드럽게 (세로 화면). 몰입 모드에서는 크기가 바뀌지 않음
+function animStage(apply) {
+  const st = $('stage');
+  if ($('scrPlay').classList.contains('immersive') || $('scrPlay').classList.contains('hidden')) return apply();
+  const h0 = st.offsetHeight; apply(); const h1 = st.offsetHeight;
+  if (Math.abs(h1 - h0) < 2) return;
+  st.style.transition = 'none'; st.style.height = h0 + 'px'; void st.offsetHeight;
+  st.style.transition = 'height .35s ease'; st.style.height = h1 + 'px';
+  clearTimeout(st._t); st._t = setTimeout(() => { st.style.height = ''; st.style.transition = ''; }, 400);
+}
+// 데이터 절약: 데이터 절약 모드·모바일 데이터·느린 연결이면 미리 받기를 1개로
+function preloadLimit() {
+  const c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  if (!c) return 4;
+  if (c.saveData || c.type === 'cellular' || /(^|-)2g|3g/.test(c.effectiveType || '')) return 1;
+  return 4;
+}
+// 결정 지점에서 질문을 읽는 동안 선택지별 다음 장면의 첫 영상을 미리 받아 두기 (고른 직후 끊김 줄이기)
+const prePool = [];
+function preloadNext(n) {
+  prePool.forEach((v) => { v.removeAttribute('src'); v.load(); }); prePool.length = 0;
+  const ids = new Set([n.next, n.timeout && n.timeout.next, ...(n.options || []).map((o) => o.next)].filter(Boolean));
+  for (const id of ids) {
+    const m = N[id], c = m && m.type === 'video' && (m.clips || [])[0];
+    if (!c) continue;
+    const v = document.createElement('video'); v.preload = 'auto'; v.muted = true; v.src = encodeURI(c.split('|')[0]); v.load();
+    prePool.push(v); if (prePool.length >= preloadLimit()) break;
+  }
+}
+// 같은 장면의 다음 영상을 미리 받아 두기 (끊김 줄이기)
+const preVid = document.createElement('video'); preVid.preload = 'auto'; preVid.muted = true;
+function preload(src) { if (src) { preVid.src = encodeURI(src.split('|')[0]); preVid.load(); } }
+
 function playClip(src, lines) {
   return new Promise((resolve) => {
+    freezeFrame();
     $('ph').classList.add('hidden'); vid.classList.remove('hidden');
     let subTimer = null, done = false;
     const end = (ok) => {
-      if (done) return; done = true; clearInterval(subTimer); clearInterval(skipPoll);
+      if (done) return; done = true; clearInterval(subTimer); clearInterval(skipPoll); if (!ok || skipFlag) unfreeze();
       vid.onended = vid.onerror = vid.onloadedmetadata = null; resolve(ok);
     };
     const skipPoll = setInterval(() => skipFlag && end(true), 150);
@@ -447,7 +568,7 @@ function playClip(src, lines) {
 }
 
 async function playPlaceholder(n) {
-  vid.pause(); vid.removeAttribute('src'); vid.load(); vid.classList.add('hidden');
+  unfreeze(); vid.pause(); vid.removeAttribute('src'); vid.load(); vid.classList.add('hidden');
   $('ph').classList.remove('hidden'); $('ph').classList.toggle('wrong', !!n.wrong);
   $('phT').textContent = n.title; $('phD').textContent = n.desc || '';
   const L = n.lines || [];
@@ -571,8 +692,9 @@ function stopMetronome() { clearInterval(metroTimer); metroTimer = null; $('metr
 /* ───────── 결정 지점 ───────── */
 function decide(id, n) {
   return new Promise((resolve) => {
-    $('stage').classList.add('dim');
+    animStage(() => $('stage').classList.add('dim'));
     $('hud').textContent = '결정의 순간';
+    preloadNext(n);
     setOverlays(Object.assign({}, n, { vitals: null, banner: null, metronome: false }));
     if (!n.keepVitals) $('vitals').classList.add('hidden');
     const box = $('decision'); box.classList.remove('hidden');
@@ -740,6 +862,7 @@ function uiSbar(box, n, head, done) {
 
 /* ───────── 결과 ───────── */
 async function finish() {
+  if (isFs()) await exitFs();
   stopMetronome(); stopECG(); speechSynthesis.cancel();
   const ending = S.ending || 'END-A';
   const E = SC.endings[ending];
