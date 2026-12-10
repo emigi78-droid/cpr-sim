@@ -303,7 +303,7 @@
 const API_URL = 'https://script.google.com/macros/s/AKfycbyzkpBY382Mk6K7xkDGeG-ZnCpCqLiThpim0p-NMxfwHOnp8QCZpg2zH2ygN28gvm17yg/exec';
 const SC = window.SCENARIO;
 const N = SC.nodes;
-const DP_ORDER = ['DP1', 'DP2', 'DP3', 'DP4-1', 'DP4-2', 'DP5', 'DP6', 'DP7', 'DP8-1', 'DP8-2', 'DP8-3', 'DP9'];
+const DP_ORDER = ['DP1', 'DP2', 'DP3', 'DP10-1', 'DP10-2', 'DP4-1', 'DP4-2', 'DP5', 'DP6', 'DP7', 'DP8-1', 'DP8-2', 'DP8-3', 'DP9'];
 const VERDICT_LABEL = { correct: '✓ 정답', partial: '⚠ 부분', wrong: '오답', critical: '☠ 치명', none: '미도달' };
 
 const $ = (id) => document.getElementById(id);
@@ -621,6 +621,7 @@ function setOverlays(n) {
   // 활력징후
   let v = n.vitals ? Object.assign({}, n.vitals) : null;
   if (v && S.flags.hypoglycemia && (S.node === 'N18' || S.node === 'N18B')) v.BST = '48 mg/dL ⚠';
+  if (v && n.vitalsIf) Object.keys(n.vitalsIf).forEach((f) => { if (S.flags[f]) Object.assign(v, n.vitalsIf[f]); });
   if (n.keepVitals && S.lastVitals) v = S.lastVitals;
   if (v) { S.lastVitals = v; }
   $('vitals').classList.toggle('hidden', !v);
@@ -885,7 +886,7 @@ async function finish() {
     ? '<ul class="delays">' + S.delays.map((d) => `<li>${esc(d.dp)} · ${esc(d.kind)} <b>+${d.sec}초</b></li>`).join('') + '</ul>'
     : '<p class="sub">지연 없이 진행했습니다.</p>';
   const reachedSbar = !!S.log.DP9;
-  const flagsTxt = { lateEMS: '119 신고 지연', extraRed: '공황으로 부상자 추가', hypoglycemia: '인슐린 오투여 → 저혈당', ntgFail: 'NTG 효과 없음' };
+  const flagsTxt = { lateEMS: '119 신고 지연', extraRed: '공황으로 부상자 추가', hypoglycemia: '인슐린 오투여 → 저혈당', ntgFail: 'NTG 효과 없음', momHypo: '어머니 인슐린 과다 → 저혈당', momHyper: '어머니 당 섭취 → 고혈당 악화', momDelay: '어머니 교정 인슐린 미투여' };
   const flagList = Object.keys(S.flags).map((f) => flagsTxt[f] || f);
 
   $('resultBody').innerHTML = `

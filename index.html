@@ -177,7 +177,7 @@ function tiles(p, pending) {
   const skillDone = p ? Object.keys(p.skills).length : 0;
   const T = (href, ic, t, d, st) => `<a class="tile" href="${href}"><div class="ic">${ic}</div><h3>${t}</h3><div class="sub">${d}</div>${pending ? '<div class="st">진도 불러오는 중…</div>' : st ? `<div class="st">${st}</div>` : ''}</a>`;
   return [
-    T('#pretest', '📝', '사전학습 퀴즈', '시뮬레이션 전 15문항 중 무작위 5문항', pre ? `최근 ${pre.last.correct}/${pre.last.total} · ${pre.count}회 응시` : '아직 풀지 않음'),
+    T('#pretest', '📝', '사전학습 퀴즈', '시뮬레이션 전 21문항 중 무작위 5문항', pre ? `최근 ${pre.last.correct}/${pre.last.total} · ${pre.count}회 응시` : '아직 풀지 않음'),
     T('sim.html', '🚨', '재난·응급 시뮬레이션', '터널 붕괴 · 심정지 환자 소생 (분기형)', lastSim ? `최근 결말 <b class="end-${String(lastSim.ending).slice(-1)}">${esc(lastSim.ending)}</b> · ${lastSim.score}점` : '아직 플레이하지 않음'),
     T('#skills', '🩺', '핵심술기', '활력징후 · 경구투약 · 피하주사 · CPR·AED', p ? `셀프 체크 ${skillDone} / ${SKILLS.length}개 술기` : `${SKILLS.length}개 술기`),
     T('#bank', '📚', '문제은행', '과목·단원별 문제 풀이', p ? `푼 문항 ${p.bank.solved}개 · 현재 정답 ${p.bank.correctNow}개` : ''),
@@ -225,8 +225,8 @@ function renderQuiz({ title, desc, questions, quizType, again }) {
 async function viewPretest() {
   if (!loggedIn()) return needLogin();
   loading();
-  const r = await api('getQuiz', { n: 5, source: 'V8' });
-  renderQuiz({ title: '사전학습 퀴즈', desc: '시뮬레이션 전 기본 지식 확인 · 15문항 중 무작위 5문항 · 다시 풀면 다른 문항이 나올 수 있습니다', questions: r.questions, quizType: 'pretest' });
+  const r = await api('getQuiz', { n: 5, source: '사전학습' });
+  renderQuiz({ title: '사전학습 퀴즈', desc: '시뮬레이션 전 기본 지식 확인 · 21문항(재난·응급 15 + 당뇨 6) 중 무작위 5문항 · 다시 풀면 다른 문항이 나올 수 있습니다', questions: r.questions, quizType: 'pretest' });
 }
 
 async function viewBank() {
