@@ -239,7 +239,7 @@ window.SCENARIO = {
       timeout: { verdict: 'wrong', points: 5, next: 'N13', effects: { cprDelay: 10 },
         fb: '10초 안에 결정하지 못했습니다. 망설인 시간만큼 압박 시작이 늦어집니다.' } },
 
-    N13: { type: 'video', title: '심정지 확인', clips: [],
+    N13: { type: 'video', title: '심정지 확인', clips: ['media/clip-6c315856d1.mp4'],
       desc: '바닥에 누운 환자. 간호사가 경동맥을 촉지하며 가슴의 움직임을 지켜본다. 가슴이 올라오지 않는다.',
       lines: [['간호사', '반응 없습니다. 정상호흡이 없습니다. 맥박도 없습니다. 심정지입니다!']],
       next: 'DP6' },
@@ -259,7 +259,7 @@ window.SCENARIO = {
       timeout: { verdict: 'wrong', points: 7, next: 'N14', effects: { cprDelay: 10 },
         fb: '10초 안에 결정하지 못했습니다. 망설인 시간만큼 압박 시작이 늦어집니다.' } },
 
-    N14: { type: 'video', title: '가슴압박 · 119 통화 · AED 도착', clips: [],
+    N14: { type: 'video', title: '가슴압박 · 119 통화 · AED 도착', clips: ['media/clip-847d184f88.mp4', 'media/clip-db88789196.mp4', 'media/clip-0598226282.mp4', 'media/clip-2004ea4054.mp4'],
       desc: '간호사가 무릎을 꿇고 강하고 빠르게 가슴을 압박한다. 일반인은 119와 통화하고, 행인이 AED를 들고 뛰어온다.',
       metronome: true,
       lines: [['간호사', '흰 셔츠 입으신 분은 비상구역 AED를 가져와 주세요! 검은 후드티 입으신 분은 119와 통화해 주세요.'],
@@ -274,7 +274,7 @@ window.SCENARIO = {
       wrongEffects: { cprDelay: 20 },
       next: 'N15' },
 
-    N15: { type: 'video', title: '패드 부착 · 심장리듬 분석', clips: [],
+    N15: { type: 'video', title: '패드 부착 · 심장리듬 분석', clips: ['media/clip-70f2f56427.mp4', 'media/clip-54e3b5f4be.mp4'],
       desc: '패드를 붙이자 AED가 리듬을 분석한다. 세 사람 모두 손을 들고 환자에게서 떨어진다.',
       overlay: 'aed-analyze',
       lines: [['AED', '심장리듬을 분석합니다. 환자에게서 떨어지십시오.'], ['간호사', '모두 환자에게서 떨어지세요!'], ['행인', '접촉하는 사람 없습니다.']],
@@ -302,12 +302,12 @@ window.SCENARIO = {
           fb: '재분석은 2분 뒤입니다. 그동안 압박을 이어가야 합니다.' }
       ] },
 
-    N16: { type: 'video', title: '제세동 · 압박 재개', clips: [],
+    N16: { type: 'video', title: '제세동 · 압박 재개', clips: ['media/clip-a6048fc785.mp4', 'media/clip-d974e06fea.mp4'],
       desc: '간호사가 팔을 넓게 뻗어 주변을 막고 버튼을 누른다. 환자의 몸이 한 번 움찔한다. 곧바로 압박을 다시 시작한다.',
       metronome: true,
       lines: [['간호사', '제세동 시행합니다. 모두 떨어지세요. 3, 2, 1!'], ['간호사', '바로 가슴압박 다시 시작합니다.']],
       next: 'N17' },
-    N17: { type: 'video', title: '2분 경과 · 압박 교대', clips: [],
+    N17: { type: 'video', title: '2분 경과 · 압박 교대', clips: ['media/clip-ff991cbdab.mp4'],
       desc: '2분이 지나 아들이 압박을 교대한다. 간호사는 환자 머리 쪽으로 옮겨 포켓마스크를 대고, 압박 30회마다 인공호흡 2회를 한다.',
       banner: '⏱ 2분 경과', metronome: true,
       lines: [['간호사', '2분 지났습니다. 압박 교대합니다. 중단은 최소로!'], ['일반인', '네, 제가 하겠습니다.']],
@@ -439,4 +439,4 @@ window.SCENARIO = {
   ]
 };
 
-window.CLIP_NAMES = {"media/clip-55e283a2ce.mp4":"Seedance 2_5 - Scene 1_수정.mp4","media/clip-5098664f21.mp4":"N01-2.mp4","media/clip-897401b97f.mp4":"N02_1_누수_4-10초.mp4","media/clip-b357f36ae6.mp4":"N02_2_낙석_0-8+12-15초.mp4","media/clip-b0dc1a119a.mp4":"N02-4.mp4","media/clip-e09d0a3224.mp4":"N03-1.mp4","media/clip-73b3606464.mp4":"N03-2.mp4","media/clip-a726da20ca.mp4":"N03-3.mp4","media/clip-34a136fe7d.mp4":"D1-1.mp4","media/clip-0fb812a294.mp4":"D1-2.mp4","media/clip-a70c06de22.mp4":"D2-1.mp4","media/clip-4347051409.mp4":"D2-2.mp4","media/clip-50fddadff1.mp4":"D2-3.mp4","media/clip-789e701d4e.mp4":"D3-1.mp4","media/clip-b79f6013ff.mp4":"D3-2.mp4","media/clip-e6c0644ab3.mp4":"D4-1.mp4","media/clip-55fd9ec4fb.mp4":"D4-2.mp4","media/clip-798abeb313.mp4":"D4-3.mp4","media/clip-edbe72182a.mp4":"N08-1.mp4","media/clip-1eea9c6ef4.mp4":"N09-1.mp4","media/clip-59808712b9.mp4":"N09-2.mp4","media/clip-d578cdceec.mp4":"N09-3.mp4","media/clip-aab17e0dfe.mp4":"D5-1.mp4","media/clip-daaa9ea492.mp4":"D5-2.mp4","media/clip-16f35ad265.mp4":"D6_1.mp4","media/clip-740c76659e.mp4":"D6_2.mp4","media/clip-d72f5f2b84.mp4":"W2.mp4","media/clip-29a2dd1e42.mp4":"W4.mp4","media/clip-17dadd007f.mp4":"W10.mp4","media/clip-0b7758226a.mp4":"W11.mp4","media/clip-e686dc524b.mp4":"W8.mp4"};
+window.CLIP_NAMES = {"media/clip-55e283a2ce.mp4":"Seedance 2_5 - Scene 1_수정.mp4","media/clip-5098664f21.mp4":"N01-2.mp4","media/clip-897401b97f.mp4":"N02_1_누수_4-10초.mp4","media/clip-b357f36ae6.mp4":"N02_2_낙석_0-8+12-15초.mp4","media/clip-b0dc1a119a.mp4":"N02-4.mp4","media/clip-e09d0a3224.mp4":"N03-1.mp4","media/clip-73b3606464.mp4":"N03-2.mp4","media/clip-a726da20ca.mp4":"N03-3.mp4","media/clip-34a136fe7d.mp4":"D1-1.mp4","media/clip-0fb812a294.mp4":"D1-2.mp4","media/clip-a70c06de22.mp4":"D2-1.mp4","media/clip-4347051409.mp4":"D2-2.mp4","media/clip-50fddadff1.mp4":"D2-3.mp4","media/clip-789e701d4e.mp4":"D3-1.mp4","media/clip-b79f6013ff.mp4":"D3-2.mp4","media/clip-e6c0644ab3.mp4":"D4-1.mp4","media/clip-55fd9ec4fb.mp4":"D4-2.mp4","media/clip-798abeb313.mp4":"D4-3.mp4","media/clip-edbe72182a.mp4":"N08-1.mp4","media/clip-1eea9c6ef4.mp4":"N09-1.mp4","media/clip-59808712b9.mp4":"N09-2.mp4","media/clip-d578cdceec.mp4":"N09-3.mp4","media/clip-6c315856d1.mp4":"N13.mp4","media/clip-847d184f88.mp4":"N14-1.mp4","media/clip-db88789196.mp4":"N14-2.mp4","media/clip-0598226282.mp4":"N14-3.mp4","media/clip-2004ea4054.mp4":"N14-4.mp4","media/clip-70f2f56427.mp4":"N15-1.mp4","media/clip-54e3b5f4be.mp4":"N15-2.mp4","media/clip-a6048fc785.mp4":"N16-1.mp4","media/clip-d974e06fea.mp4":"N16-2.mp4","media/clip-ff991cbdab.mp4":"N17.mp4","media/clip-aab17e0dfe.mp4":"D5-1.mp4","media/clip-daaa9ea492.mp4":"D5-2.mp4","media/clip-16f35ad265.mp4":"D6_1.mp4","media/clip-740c76659e.mp4":"D6_2.mp4","media/clip-d72f5f2b84.mp4":"W2.mp4","media/clip-29a2dd1e42.mp4":"W4.mp4","media/clip-17dadd007f.mp4":"W10.mp4","media/clip-0b7758226a.mp4":"W11.mp4","media/clip-e686dc524b.mp4":"W8.mp4"};
