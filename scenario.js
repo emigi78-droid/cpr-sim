@@ -56,13 +56,13 @@ window.SCENARIO = {
           fb: '공황 상태의 군중을 한꺼번에 움직이면 넘어짐·압사 같은 2차 사고가 생깁니다.' }
       ] },
 
-    N04: { type: 'video', title: '위험요인 확인', clips: [],
+    N04: { type: 'video', title: '위험요인 확인', clips: ['media/clip-33ef1ea732.mp4', 'media/clip-6d1a28d877.mp4'],
       desc: '간호사가 갈라진 천장과 떨어지는 콘크리트를 살핀다. 행인이 물웅덩이 위에서 불꽃이 튀는 전선을 발견한다.',
       banner: '위험요인: 낙석 · 누수 · 전기',
       lines: [['간호사', '천장에서 계속 떨어지고 있습니다. 추가 붕괴 위험이 있어요.'], ['행인', '전선에서 불꽃이 나요!'],
               ['간호사', '젖은 바닥과 전기시설 근처에는 가지 마세요!']],
       next: 'N05' },
-    N05: { type: 'video', title: '군중 통제 · 리더 선언', clips: [],
+    N05: { type: 'video', title: '군중 통제 · 리더 선언', clips: ['media/clip-ad3c7e7ce4.mp4', 'media/clip-4b5287a361.mp4', 'media/clip-3f1c0ec0d7.mp4'],
       desc: '간호사가 손을 들어 사람들을 멈추고, 일반인(검은 후드티)이 안전한 쪽으로 사람들을 안내한다. 간호사가 자신이 간호사임을 밝힌다.',
       lines: [['간호사', '모두 침착하세요. 낙석이 없는 곳으로 이동하세요.'], ['일반인', '이쪽으로 오세요!'],
               ['간호사', '저는 간호사입니다. 제가 응급처치를 맡겠습니다. 모두 제 지시에 따라 주세요.']],
@@ -80,7 +80,7 @@ window.SCENARIO = {
       fb: 'START = 보행(R) → 호흡 30회/분 기준 → 순환(요골맥박·CRT 2초) → 의식(지시 이행)',
       next: 'N06' },
 
-    N06: { type: 'video', title: '분류 결과', clips: [],
+    N06: { type: 'video', title: '분류 결과', clips: ['media/clip-29c6b141ce.mp4', 'media/clip-753bc9d819.mp4', 'media/clip-8fa478aa81.mp4', 'media/clip-a704d2305b.mp4'],
       desc: '걸을 수 있는 경상자들이 안전구역으로 이동하고, 간호사가 다리 부상자와 의식 저하자를 차례로 확인한다. 천장에서 작은 낙석이 다시 떨어진다.',
       showTriage: true,
       lines: [['간호사', '추가 붕괴 위험이 있습니다. 절대로 위험구역 안으로 들어가지 마세요.']],
@@ -97,7 +97,7 @@ window.SCENARIO = {
           fb: '현장 리더가 자리를 비우면 환자 관찰과 현장 통제가 함께 무너집니다.' }
       ] },
 
-    N07: { type: 'video', title: '119 신고 · 출동', clips: [],
+    N07: { type: 'video', title: '119 신고 · 출동', clips: ['media/clip-8e66e2158a.mp4', 'media/clip-568779b569.mp4', 'media/clip-4a464807f6.mp4'],
       desc: '행인(흰 셔츠)이 119에 신고한다. 소방서에서 구조대가 장비를 챙겨 빗속으로 출동한다.',
       lines: [['행인', '여보세요, 119입니까? 폭우로 터널 일부가 붕괴되었습니다. 다수의 부상자가 발생했습니다.'],
               ['119', '현재 상황을 보고받고 출동 중입니다.']],
@@ -369,7 +369,7 @@ window.SCENARIO = {
               ['119', '확인했습니다. 이송 중에도 혈당과 의식을 보겠습니다.']],
       route: function (s) { return s.ending === 'END-B' ? 'ENDB_CLIP' : 'N19'; } },
 
-    N19: { type: 'video', title: '인계 · 이송', clips: ['media/clip-14231f3323.mp4', 'media/clip-7de545d495.mp4', 'media/clip-54fd5b36c4.mp4'],
+    N19: { type: 'video', title: '인계 · 이송', clips: ['media/clip-14231f3323.mp4', 'media/clip-7de545d495.mp4', 'media/clip-75da665a04.mp4', 'media/clip-54fd5b36c4.mp4'],
       desc: '구조대가 환자를 들것에 옮겨 구급차에 태운다. 빗속 터널 출구에서 세 사람이 떠나는 구급차를 바라본다.',
       lines: [['119', '인계받았습니다. 출발합니다!'], ['간호사', '모두 수고하셨습니다.']],
       next: 'END' },
@@ -439,4 +439,4 @@ window.SCENARIO = {
   ]
 };
 
-window.CLIP_NAMES = {"media/clip-55e283a2ce.mp4":"Seedance 2_5 - Scene 1_수정.mp4","media/clip-5098664f21.mp4":"N01-2.mp4","media/clip-897401b97f.mp4":"N02_1_누수_4-10초.mp4","media/clip-b357f36ae6.mp4":"N02_2_낙석_0-8+12-15초.mp4","media/clip-b0dc1a119a.mp4":"N02-4.mp4","media/clip-e09d0a3224.mp4":"N03-1.mp4","media/clip-73b3606464.mp4":"N03-2.mp4","media/clip-a726da20ca.mp4":"N03-3.mp4","media/clip-34a136fe7d.mp4":"D1-1.mp4","media/clip-0fb812a294.mp4":"D1-2.mp4","media/clip-a70c06de22.mp4":"D2-1.mp4","media/clip-4347051409.mp4":"D2-2.mp4","media/clip-50fddadff1.mp4":"D2-3.mp4","media/clip-789e701d4e.mp4":"D3-1.mp4","media/clip-b79f6013ff.mp4":"D3-2.mp4","media/clip-e6c0644ab3.mp4":"D4-1.mp4","media/clip-55fd9ec4fb.mp4":"D4-2.mp4","media/clip-798abeb313.mp4":"D4-3.mp4","media/clip-edbe72182a.mp4":"N08-1.mp4","media/clip-1eea9c6ef4.mp4":"N09-1.mp4","media/clip-59808712b9.mp4":"N09-2.mp4","media/clip-d578cdceec.mp4":"N09-3.mp4","media/clip-1f9609e30a.mp4":"N10-1.mp4","media/clip-513f35fd7c.mp4":"N10-2.mp4","media/clip-afae6c75db.mp4":"N11-1.mp4","media/clip-b75472f8d2.mp4":"N11-2.mp4","media/clip-1fe5550109.mp4":"N12-1.mp4","media/clip-214263beff.mp4":"N12-2.mp4","media/clip-6c315856d1.mp4":"N13.mp4","media/clip-847d184f88.mp4":"N14-1.mp4","media/clip-db88789196.mp4":"N14-2.mp4","media/clip-0598226282.mp4":"N14-3.mp4","media/clip-2004ea4054.mp4":"N14-4.mp4","media/clip-70f2f56427.mp4":"N15-1.mp4","media/clip-54e3b5f4be.mp4":"N15-2.mp4","media/clip-a6048fc785.mp4":"N16-1.mp4","media/clip-d974e06fea.mp4":"N16-2.mp4","media/clip-ff991cbdab.mp4":"N17.mp4","media/clip-a1d860e578.mp4":"N18-1.mp4","media/clip-009432af72.mp4":"N18-2.mp4","media/clip-aab17e0dfe.mp4":"D5-1.mp4","media/clip-daaa9ea492.mp4":"D5-2.mp4","media/clip-16f35ad265.mp4":"D6_1.mp4","media/clip-740c76659e.mp4":"D6_2.mp4","media/clip-14231f3323.mp4":"N19-1_1.mp4","media/clip-7de545d495.mp4":"N19-1_2.mp4","media/clip-54fd5b36c4.mp4":"N19-3.mp4","media/clip-d72f5f2b84.mp4":"W2.mp4","media/clip-29a2dd1e42.mp4":"W4.mp4","media/clip-17dadd007f.mp4":"W10.mp4","media/clip-0b7758226a.mp4":"W11.mp4","media/clip-e686dc524b.mp4":"W8.mp4"};
+window.CLIP_NAMES = {"media/clip-55e283a2ce.mp4":"Seedance 2_5 - Scene 1_수정.mp4","media/clip-5098664f21.mp4":"N01-2.mp4","media/clip-897401b97f.mp4":"N02_1_누수_4-10초.mp4","media/clip-b357f36ae6.mp4":"N02_2_낙석_0-8+12-15초.mp4","media/clip-b0dc1a119a.mp4":"N02-4.mp4","media/clip-e09d0a3224.mp4":"N03-1.mp4","media/clip-73b3606464.mp4":"N03-2.mp4","media/clip-a726da20ca.mp4":"N03-3.mp4","media/clip-33ef1ea732.mp4":"N04-1.mp4","media/clip-6d1a28d877.mp4":"N04-2.mp4","media/clip-ad3c7e7ce4.mp4":"N05-1.mp4","media/clip-4b5287a361.mp4":"N05-2.mp4","media/clip-3f1c0ec0d7.mp4":"N05-3.mp4","media/clip-29c6b141ce.mp4":"N06-1.mp4","media/clip-753bc9d819.mp4":"N06-2.mp4","media/clip-8fa478aa81.mp4":"N06-3.mp4","media/clip-a704d2305b.mp4":"N06-4.mp4","media/clip-8e66e2158a.mp4":"N07-1.mp4","media/clip-568779b569.mp4":"N07-2.mp4","media/clip-4a464807f6.mp4":"N07-3.mp4","media/clip-34a136fe7d.mp4":"D1-1.mp4","media/clip-0fb812a294.mp4":"D1-2.mp4","media/clip-a70c06de22.mp4":"D2-1.mp4","media/clip-4347051409.mp4":"D2-2.mp4","media/clip-50fddadff1.mp4":"D2-3.mp4","media/clip-789e701d4e.mp4":"D3-1.mp4","media/clip-b79f6013ff.mp4":"D3-2.mp4","media/clip-e6c0644ab3.mp4":"D4-1.mp4","media/clip-55fd9ec4fb.mp4":"D4-2.mp4","media/clip-798abeb313.mp4":"D4-3.mp4","media/clip-edbe72182a.mp4":"N08-1.mp4","media/clip-1eea9c6ef4.mp4":"N09-1.mp4","media/clip-59808712b9.mp4":"N09-2.mp4","media/clip-d578cdceec.mp4":"N09-3.mp4","media/clip-1f9609e30a.mp4":"N10-1.mp4","media/clip-513f35fd7c.mp4":"N10-2.mp4","media/clip-afae6c75db.mp4":"N11-1.mp4","media/clip-b75472f8d2.mp4":"N11-2.mp4","media/clip-1fe5550109.mp4":"N12-1.mp4","media/clip-214263beff.mp4":"N12-2.mp4","media/clip-6c315856d1.mp4":"N13.mp4","media/clip-847d184f88.mp4":"N14-1.mp4","media/clip-db88789196.mp4":"N14-2.mp4","media/clip-0598226282.mp4":"N14-3.mp4","media/clip-2004ea4054.mp4":"N14-4.mp4","media/clip-70f2f56427.mp4":"N15-1.mp4","media/clip-54e3b5f4be.mp4":"N15-2.mp4","media/clip-a6048fc785.mp4":"N16-1.mp4","media/clip-d974e06fea.mp4":"N16-2.mp4","media/clip-ff991cbdab.mp4":"N17.mp4","media/clip-a1d860e578.mp4":"N18-1.mp4","media/clip-009432af72.mp4":"N18-2.mp4","media/clip-aab17e0dfe.mp4":"D5-1.mp4","media/clip-daaa9ea492.mp4":"D5-2.mp4","media/clip-16f35ad265.mp4":"D6_1.mp4","media/clip-740c76659e.mp4":"D6_2.mp4","media/clip-14231f3323.mp4":"N19-1_1.mp4","media/clip-7de545d495.mp4":"N19-1_2.mp4","media/clip-75da665a04.mp4":"N19-2.mp4","media/clip-54fd5b36c4.mp4":"N19-3.mp4","media/clip-d72f5f2b84.mp4":"W2.mp4","media/clip-29a2dd1e42.mp4":"W4.mp4","media/clip-17dadd007f.mp4":"W10.mp4","media/clip-0b7758226a.mp4":"W11.mp4","media/clip-e686dc524b.mp4":"W8.mp4"};
