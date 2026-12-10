@@ -177,7 +177,7 @@ window.SCENARIO = {
       lines: [['간호사', '환자분, 제 말 들리십니까? 성함을 말씀해 주세요.'], ['간호사', '심근경색 병력이 있으시네요. 스텐트 시술도 받으셨군요.'],
               ['간호사', '가장 심한 통증을 10점이라고 하면 지금 몇 점인가요?'], ['환자', '9점 정도입니다… 가슴을 누르는 것처럼 아픕니다.']],
       next: 'N10' },
-    N10: { type: 'video', title: '활력징후 · 산소포화도 · 혈당', clips: [],
+    N10: { type: 'video', title: '활력징후 · 산소포화도 · 혈당', clips: ['media/clip-1f9609e30a.mp4', 'media/clip-513f35fd7c.mp4'],
       desc: '간호사가 혈압과 맥박·호흡을 측정하고 손가락에 산소포화도 측정기를 끼운다. 아들이 어머니의 당뇨 가방에서 새 일회용 채혈침과 검사지를 건넨다.',
       vitals: { BP: '160/100 mmHg', PR: '112 회/분', RR: '26 회/분', SpO2: '91 %', BST: '112 mg/dL' },
       lines: [['간호사', '혈압 160에 100, 맥박 112회, 호흡 26회입니다.'], ['일반인', '어머니 혈당기에 새 채혈침이랑 검사지 여기 있어요.'],
@@ -214,12 +214,12 @@ window.SCENARIO = {
         return 'N11';
       } },
 
-    N11: { type: 'video', title: 'NTG 설하 투여', clips: [],
+    N11: { type: 'video', title: 'NTG 설하 투여', clips: ['media/clip-afae6c75db.mp4', 'media/clip-b75472f8d2.mp4'],
       desc: '간호사가 혈압을 다시 확인하고, NTG 0.4 mg 한 알을 환자의 혀 밑에 넣는다. 환자가 벽에 기대며 조금 편안해진다.',
       banner: 'NTG 0.4 mg 설하',
       lines: [['간호사', '혀 밑에 넣고 녹을 때까지 삼키지 마십시오.'], ['환자', '조금 편해지는 것 같습니다.']],
       next: 'N12' },
-    N12: { type: 'video', title: '상태 악화 · 의식 소실', clips: [],
+    N12: { type: 'video', title: '상태 악화 · 의식 소실', clips: ['media/clip-1fe5550109.mp4', 'media/clip-214263beff.mp4'],
       desc: '환자의 얼굴이 갑자기 잿빛이 되고 눈이 풀린다. 옆으로 쓰러지는 환자를 간호사가 붙잡아 단단하고 평평한 바닥에 눕힌다.',
       lines: [['환자', '갑자기… 어지럽습니다… 숨이…'], ['간호사', '환자분! 환자분, 들리십니까?'], ['일반인', '의식이 없습니다!']],
       next: 'DP5' },
@@ -327,7 +327,7 @@ window.SCENARIO = {
     // ───────────── 판정 ─────────────
     JUDGE: { type: 'judge', thresholds: { a: 30, b: 90 } }, // cprDelay ≤30 → A, ≤90 → B, 그 이상 → C
 
-    N18: { type: 'video', title: 'ROSC · 재평가', clips: [],
+    N18: { type: 'video', title: 'ROSC · 재평가', clips: ['media/clip-a1d860e578.mp4', 'media/clip-009432af72.mp4'],
       desc: 'AED 재분석 후 환자가 깊게 숨을 몰아쉬고 가슴이 스스로 오르내린다. 잠시 후 눈을 뜬다.',
       banner: 'ROSC (자발순환 회복)',
       vitals: { BP: '110/70 mmHg', PR: '84 회/분', RR: '22 회/분', SpO2: '95 %', 의식: '명료 · 질문에 반응' },
@@ -369,7 +369,7 @@ window.SCENARIO = {
               ['119', '확인했습니다. 이송 중에도 혈당과 의식을 보겠습니다.']],
       route: function (s) { return s.ending === 'END-B' ? 'ENDB_CLIP' : 'N19'; } },
 
-    N19: { type: 'video', title: '인계 · 이송', clips: [],
+    N19: { type: 'video', title: '인계 · 이송', clips: ['media/clip-14231f3323.mp4', 'media/clip-7de545d495.mp4', 'media/clip-54fd5b36c4.mp4'],
       desc: '구조대가 환자를 들것에 옮겨 구급차에 태운다. 빗속 터널 출구에서 세 사람이 떠나는 구급차를 바라본다.',
       lines: [['119', '인계받았습니다. 출발합니다!'], ['간호사', '모두 수고하셨습니다.']],
       next: 'END' },
@@ -439,4 +439,4 @@ window.SCENARIO = {
   ]
 };
 
-window.CLIP_NAMES = {"media/clip-55e283a2ce.mp4":"Seedance 2_5 - Scene 1_수정.mp4","media/clip-5098664f21.mp4":"N01-2.mp4","media/clip-897401b97f.mp4":"N02_1_누수_4-10초.mp4","media/clip-b357f36ae6.mp4":"N02_2_낙석_0-8+12-15초.mp4","media/clip-b0dc1a119a.mp4":"N02-4.mp4","media/clip-e09d0a3224.mp4":"N03-1.mp4","media/clip-73b3606464.mp4":"N03-2.mp4","media/clip-a726da20ca.mp4":"N03-3.mp4","media/clip-34a136fe7d.mp4":"D1-1.mp4","media/clip-0fb812a294.mp4":"D1-2.mp4","media/clip-a70c06de22.mp4":"D2-1.mp4","media/clip-4347051409.mp4":"D2-2.mp4","media/clip-50fddadff1.mp4":"D2-3.mp4","media/clip-789e701d4e.mp4":"D3-1.mp4","media/clip-b79f6013ff.mp4":"D3-2.mp4","media/clip-e6c0644ab3.mp4":"D4-1.mp4","media/clip-55fd9ec4fb.mp4":"D4-2.mp4","media/clip-798abeb313.mp4":"D4-3.mp4","media/clip-edbe72182a.mp4":"N08-1.mp4","media/clip-1eea9c6ef4.mp4":"N09-1.mp4","media/clip-59808712b9.mp4":"N09-2.mp4","media/clip-d578cdceec.mp4":"N09-3.mp4","media/clip-6c315856d1.mp4":"N13.mp4","media/clip-847d184f88.mp4":"N14-1.mp4","media/clip-db88789196.mp4":"N14-2.mp4","media/clip-0598226282.mp4":"N14-3.mp4","media/clip-2004ea4054.mp4":"N14-4.mp4","media/clip-70f2f56427.mp4":"N15-1.mp4","media/clip-54e3b5f4be.mp4":"N15-2.mp4","media/clip-a6048fc785.mp4":"N16-1.mp4","media/clip-d974e06fea.mp4":"N16-2.mp4","media/clip-ff991cbdab.mp4":"N17.mp4","media/clip-aab17e0dfe.mp4":"D5-1.mp4","media/clip-daaa9ea492.mp4":"D5-2.mp4","media/clip-16f35ad265.mp4":"D6_1.mp4","media/clip-740c76659e.mp4":"D6_2.mp4","media/clip-d72f5f2b84.mp4":"W2.mp4","media/clip-29a2dd1e42.mp4":"W4.mp4","media/clip-17dadd007f.mp4":"W10.mp4","media/clip-0b7758226a.mp4":"W11.mp4","media/clip-e686dc524b.mp4":"W8.mp4"};
+window.CLIP_NAMES = {"media/clip-55e283a2ce.mp4":"Seedance 2_5 - Scene 1_수정.mp4","media/clip-5098664f21.mp4":"N01-2.mp4","media/clip-897401b97f.mp4":"N02_1_누수_4-10초.mp4","media/clip-b357f36ae6.mp4":"N02_2_낙석_0-8+12-15초.mp4","media/clip-b0dc1a119a.mp4":"N02-4.mp4","media/clip-e09d0a3224.mp4":"N03-1.mp4","media/clip-73b3606464.mp4":"N03-2.mp4","media/clip-a726da20ca.mp4":"N03-3.mp4","media/clip-34a136fe7d.mp4":"D1-1.mp4","media/clip-0fb812a294.mp4":"D1-2.mp4","media/clip-a70c06de22.mp4":"D2-1.mp4","media/clip-4347051409.mp4":"D2-2.mp4","media/clip-50fddadff1.mp4":"D2-3.mp4","media/clip-789e701d4e.mp4":"D3-1.mp4","media/clip-b79f6013ff.mp4":"D3-2.mp4","media/clip-e6c0644ab3.mp4":"D4-1.mp4","media/clip-55fd9ec4fb.mp4":"D4-2.mp4","media/clip-798abeb313.mp4":"D4-3.mp4","media/clip-edbe72182a.mp4":"N08-1.mp4","media/clip-1eea9c6ef4.mp4":"N09-1.mp4","media/clip-59808712b9.mp4":"N09-2.mp4","media/clip-d578cdceec.mp4":"N09-3.mp4","media/clip-1f9609e30a.mp4":"N10-1.mp4","media/clip-513f35fd7c.mp4":"N10-2.mp4","media/clip-afae6c75db.mp4":"N11-1.mp4","media/clip-b75472f8d2.mp4":"N11-2.mp4","media/clip-1fe5550109.mp4":"N12-1.mp4","media/clip-214263beff.mp4":"N12-2.mp4","media/clip-6c315856d1.mp4":"N13.mp4","media/clip-847d184f88.mp4":"N14-1.mp4","media/clip-db88789196.mp4":"N14-2.mp4","media/clip-0598226282.mp4":"N14-3.mp4","media/clip-2004ea4054.mp4":"N14-4.mp4","media/clip-70f2f56427.mp4":"N15-1.mp4","media/clip-54e3b5f4be.mp4":"N15-2.mp4","media/clip-a6048fc785.mp4":"N16-1.mp4","media/clip-d974e06fea.mp4":"N16-2.mp4","media/clip-ff991cbdab.mp4":"N17.mp4","media/clip-a1d860e578.mp4":"N18-1.mp4","media/clip-009432af72.mp4":"N18-2.mp4","media/clip-aab17e0dfe.mp4":"D5-1.mp4","media/clip-daaa9ea492.mp4":"D5-2.mp4","media/clip-16f35ad265.mp4":"D6_1.mp4","media/clip-740c76659e.mp4":"D6_2.mp4","media/clip-14231f3323.mp4":"N19-1_1.mp4","media/clip-7de545d495.mp4":"N19-1_2.mp4","media/clip-54fd5b36c4.mp4":"N19-3.mp4","media/clip-d72f5f2b84.mp4":"W2.mp4","media/clip-29a2dd1e42.mp4":"W4.mp4","media/clip-17dadd007f.mp4":"W10.mp4","media/clip-0b7758226a.mp4":"W11.mp4","media/clip-e686dc524b.mp4":"W8.mp4"};
