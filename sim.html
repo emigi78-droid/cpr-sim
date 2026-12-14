@@ -298,6 +298,7 @@
 </div>
 
 <script src="scenario.js"></script>
+<script src="subs.js"></script>
 <script>
 /* ───────── 설정 ───────── */
 const API_URL = 'https://script.google.com/macros/s/AKfycbyzkpBY382Mk6K7xkDGeG-ZnCpCqLiThpim0p-NMxfwHOnp8QCZpg2zH2ygN28gvm17yg/exec';
@@ -555,7 +556,19 @@ function playClip(src, lines) {
     const skipPoll = setInterval(() => skipFlag && end(true), 150);
     vid.onerror = () => end(false);
     vid.onended = () => end(true);
+    // 자막: 이 영상에 실제로 들어간 대사만, 영상 재생 위치에 맞춰 표시 (subs.js = 프롬프트 생성기/자막.js로 생성)
+    const clipName = ((window.CLIP_NAMES || {})[src] || decodeURI(src).split('/').pop());
+    const timed = window.SUBS && window.SUBS[clipName];
+    $('subs').innerHTML = '';
     vid.onloadedmetadata = () => {
+      if (timed) {
+        let cur = -1;
+        subTimer = setInterval(() => {
+          const t = vid.currentTime, k = timed.findIndex((x) => t >= x[0] && t < x[1]);
+          if (k !== cur) { cur = k; if (k < 0) $('subs').innerHTML = ''; else showSub([timed[k][2], timed[k][3]]); }
+        }, 100);
+        return;
+      }
       const L = lines || [];
       if (!L.length) return;
       let i = 0; showSub(L[0]);
