@@ -712,7 +712,7 @@ function decide(id, n) {
         responseMs: entry.ms, critical: entry.verdict === 'critical', cprDelayAt: S.cprDelay
       });
       box.innerHTML = '<p class="sub">선택이 기록되었습니다…</p>';
-      setTimeout(() => { box.classList.add('hidden'); resolve(typeof n.route === 'function' ? n.route(S) : next); }, 500);
+      setTimeout(() => { box.classList.add('hidden'); resolve(typeof n.route === 'function' ? n.route(S) : (next || n.next || 'END')); }, 500);
     };
     // 제한 시간
     let timerHtml = '';
@@ -855,7 +855,7 @@ function uiSbar(box, n, head, done) {
       const right = slots.filter((s) => fill[s] === s);
       done({ choiceKeys: right, choiceText: slots.map((s) => `${s}: ${(n.cards.find((c) => c.key === fill[s]) || {}).text || ''}`).join('\n'),
              verdict: right.length === 4 ? 'correct' : right.length >= 2 ? 'partial' : 'wrong',
-             points: Math.round(n.points * right.length / 4 * 10) / 10, fb: n.fb }, null);
+             points: Math.round(n.points * right.length / 4 * 10) / 10, fb: n.fb }, n.next);
     };
   };
   render();
